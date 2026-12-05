@@ -7,7 +7,9 @@ const exercises: Record<string, ArticleSection> = {
     heading: 'Worked example: distinguish a busy GPU from a GPU fault',
     paragraphs: [
       'Illustrative diagnostic exercise (not a measured TWW benchmark): a game runs at 80 FPS with 99% GPU utilization at its original resolution. Lowering render scale in the same scene produces 110 FPS with 99% utilization. The increase is 37.5%; the GPU remains busy because it can complete more frames at the reduced workload. This supports a rendering-workload limitation, not a failed graphics card.',
-      'If the same change instead leaves FPS almost unchanged, check the frame cap, CPU-thread activity and frame-time capture before blaming the GPU. Neither outcome rules out a separate reliability problem. Record your own results in this worksheet rather than comparing your PC against the illustrative numbers.'
+      'For each run, replay the same stretch of a built-in benchmark or saved game and record average FPS over the same interval. If dynamic resolution is enabled, turn it off for all three runs so the game cannot adjust render scale during the comparison. Restore your usual settings afterward.',
+      'Compare the two original-scale runs first. Suppose you record 80 FPS at the original scale, 86 at the lower scale, then 87 back at the original scale. The apparent gain is 6 FPS, but the baseline moved by 7 FPS. Call this result inconclusive. Repeat the sequence after a warm-up pass and check whether the lower scale consistently beats both baselines.',
+      'If all three runs sit at your configured FPS cap, the cap can hide a gain. Compare GPU utilization at that fixed FPS to see whether the lower scale reduces load. If FPS stays flat below the cap with repeatable baselines, inspect CPU-thread activity and frame times. This test alone cannot establish hardware health.'
     ],
     table: {
       caption: 'GPU workload isolation worksheet — fill with your own readings',
