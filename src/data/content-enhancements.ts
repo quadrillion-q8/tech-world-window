@@ -895,7 +895,7 @@ const authorityEnrichments: Record<string, Enhancement> = {
       heading: 'How to compare SSDs without overvaluing peak speed',
       paragraphs: [
         'Use the same workload when comparing drives and separate short burst performance from sustained writes. Include capacity, controller and NAND configuration where known, cache behavior, power use, temperature, endurance rating, warranty, and the price at the time of publication. Manufacturer specifications are useful, but they are not the same as independent testing.',
-        'TWW should call a product “tested” only when the editorial team has actually tested it using a disclosed method. Where a page relies on manufacturer specifications, published independent measurements, and compatibility research instead, label that basis clearly and do not imply firsthand results. Prices and product availability should be rechecked before each commercial update.'
+        'This guide explains how to read SSD specifications and check compatibility. It does not report TWW benchmark results. For large file transfers, look for an independent sustained-write test of the exact capacity you plan to buy. Check the current price and warranty for that model before ordering.'
       ],
       table: {
         caption: 'A transparent SSD comparison checklist',
