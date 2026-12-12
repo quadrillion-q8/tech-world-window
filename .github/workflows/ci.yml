@@ -32,3 +32,16 @@ jobs:
 
       - name: Report production JavaScript bundle sizes
         run: npm run report:bundle
+
+      - name: Generate content fingerprint evidence
+        run: npx tsx scripts/audit-content-fingerprints.ts
+
+      - name: Preserve forensic build reports
+        uses: actions/upload-artifact@v4
+        with:
+          name: tww-forensic-${{ github.sha }}
+          path: |
+            dist/.vite/content-fingerprint-report.json
+            dist/.vite/internal-link-report.json
+          if-no-files-found: error
+          retention-days: 30
