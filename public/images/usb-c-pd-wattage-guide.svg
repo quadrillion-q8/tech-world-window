@@ -1,0 +1,68 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="690" viewBox="0 0 1200 690" role="img" aria-labelledby="title desc">
+  <title id="title">USB-C Power Delivery cable and wattage limits</title>
+  <desc id="desc">A 100-watt USB-C charger can be limited to 60 watts by a 3-amp cable. A 5-amp electronically marked cable can support 100 watts when the charger and laptop support the profile. USB Power Delivery 3.1 EPR adds higher profiles up to 240 watts when every component is compatible.</desc>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#0b1220"/>
+      <stop offset="1" stop-color="#142338"/>
+    </linearGradient>
+    <linearGradient id="cyan" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#22d3ee"/>
+      <stop offset="1" stop-color="#67e8f9"/>
+    </linearGradient>
+    <marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto">
+      <path d="M0 0 L10 5 L0 10 Z" fill="#67e8f9"/>
+    </marker>
+    <style>
+      .eyebrow{font:700 16px Arial,sans-serif;letter-spacing:2px;fill:#67e8f9}
+      .headline{font:700 34px Arial,sans-serif;fill:#f8fafc}
+      .sub{font:400 18px Arial,sans-serif;fill:#cbd5e1}
+      .cardtitle{font:700 22px Arial,sans-serif;fill:#f8fafc}
+      .number{font:700 31px Arial,sans-serif;fill:#67e8f9}
+      .body{font:400 16px Arial,sans-serif;fill:#dbeafe}
+      .muted{font:400 14px Arial,sans-serif;fill:#a7b6c9}
+      .warning{font:700 16px Arial,sans-serif;fill:#fbbf24}
+      .box{fill:#111e30;stroke:#334155;stroke-width:2}
+      .pill{fill:#0c3442;stroke:#0891b2;stroke-width:1.5}
+      .line{stroke:#67e8f9;stroke-width:4;fill:none;marker-end:url(#arrow)}
+    </style>
+  </defs>
+  <rect width="1200" height="690" rx="28" fill="url(#bg)"/>
+  <text x="62" y="58" class="eyebrow">USB-C POWER DELIVERY</text>
+  <text x="62" y="105" class="headline">The charger label is only one part of the power path</text>
+  <text x="62" y="139" class="sub">The negotiated result depends on the charger, cable, optional dock and laptop input.</text>
+
+  <rect x="62" y="180" width="220" height="112" rx="16" class="box"/>
+  <text x="172" y="218" text-anchor="middle" class="cardtitle">USB-C charger</text>
+  <text x="172" y="256" text-anchor="middle" class="number">100W</text>
+  <text x="172" y="279" text-anchor="middle" class="muted">source capability</text>
+
+  <path d="M282 236 H352" class="line"/>
+  <rect x="365" y="165" width="350" height="142" rx="16" class="box"/>
+  <text x="540" y="201" text-anchor="middle" class="cardtitle">Cable capability</text>
+  <rect x="390" y="220" width="140" height="62" rx="12" class="pill"/>
+  <text x="460" y="246" text-anchor="middle" class="number">3A</text>
+  <text x="460" y="268" text-anchor="middle" class="muted">no 5A ID</text>
+  <rect x="550" y="220" width="140" height="62" rx="12" class="pill"/>
+  <text x="620" y="246" text-anchor="middle" class="number">5A</text>
+  <text x="620" y="268" text-anchor="middle" class="muted">E-Marker</text>
+
+  <path d="M460 307 V352 H285 V395" class="line"/>
+  <path d="M620 307 V352 H850 V395" class="line"/>
+
+  <rect x="62" y="410" width="440" height="132" rx="16" class="box"/>
+  <text x="282" y="449" text-anchor="middle" class="cardtitle">20V × 3A</text>
+  <text x="282" y="493" text-anchor="middle" class="number">60W maximum</text>
+  <text x="282" y="521" text-anchor="middle" class="body">A 3A path cannot deliver 100W at 20V.</text>
+
+  <rect x="560" y="410" width="578" height="132" rx="16" class="box"/>
+  <text x="849" y="449" text-anchor="middle" class="cardtitle">20V × 5A</text>
+  <text x="849" y="493" text-anchor="middle" class="number">100W maximum</text>
+  <text x="849" y="521" text-anchor="middle" class="body">Requires compatible 5A cable, source and laptop.</text>
+
+  <rect x="62" y="570" width="1076" height="74" rx="14" fill="#102d3b" stroke="#0e7490" stroke-width="1.5"/>
+  <text x="88" y="601" class="warning">USB-PD 3.1 EPR</text>
+  <text x="88" y="626" class="body">28V × 5A = 140W  •  36V × 5A = 180W  •  48V × 5A = 240W</text>
+  <text x="1110" y="601" text-anchor="end" class="muted">All components must support EPR.</text>
+  <text x="1110" y="626" text-anchor="end" class="muted">A dock may further limit host output.</text>
+</svg>
