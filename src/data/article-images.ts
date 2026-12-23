@@ -136,6 +136,21 @@ export const articleImagePlacements: Record<string, Placement[]> = {
       caption: 'A physical 8GB DDR4 memory module from the TWW gallery. Windows memory-efficiency changes do not add installed RAM; upgrade options depend on the exact device.',
     },
   ]
+
+  'laptop-plugged-in-not-charging': [
+    {
+      after: '5. USB-PD, the Embedded Controller or UCSI firmware may be stuck',
+      id: 'macbook-pro-logic-board-power-section-usb-c-controller-chips',
+      alt: 'MacBook Pro logic-board power section showing USB-C controller chips on the TWW repair bench',
+      caption: 'Photo from the TWW repair bench: the USB-C power section and controller area on a MacBook Pro logic board. It illustrates one board design; component layout and diagnosis vary by laptop model.',
+    },
+    {
+      after: '6. A USB-C receptacle, CC path or motherboard power controller may be damaged',
+      id: 'macbook-pro-thunderbolt-usb-c-port-replacement-board-repair',
+      alt: 'MacBook Pro Thunderbolt and USB-C port replacement work on the TWW repair bench',
+      caption: 'Photo from the TWW repair bench: a MacBook Pro USB-C/Thunderbolt port replacement example. It is hardware context, not proof that a visually similar symptom has the same cause on another laptop.',
+    },
+  ],
 };
 
 /**
