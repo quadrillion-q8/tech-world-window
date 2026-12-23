@@ -108,7 +108,7 @@ export const routeGraph: RouteNode[] = [
   { path: '/windows-11-26h2-iso-released', kind: 'article', title: 'Windows 11 26H2 Is Available: What to Know About the ISO', indexable: true },
   { path: '/windows-11-wifi-keeps-disconnecting', kind: 'article', title: 'Windows 11 Wi-Fi Keeps Disconnecting: Find the Real Cause', indexable: true },
   { path: '/windows-11-black-screen-after-login', kind: 'article', title: 'Windows 11 Black Screen After Login: Safe Troubleshooting', indexable: true },
-  { path: '/laptop-plugged-in-not-charging', kind: 'article', title: 'Laptop Plugged In but Not Charging: What to Check', indexable: true },
+  { path: '/laptop-plugged-in-not-charging', kind: 'article', title: 'USB-C Laptop Charging Slowly or Losing Charge on AC Power?', indexable: true },
   { path: '/pc-turns-on-but-no-display', kind: 'article', title: 'PC Turns On but Has No Display: A Safe Diagnostic Guide', indexable: true },
   { path: '/ssd-not-detected-in-bios-or-windows', kind: 'article', title: 'SSD Not Detected in BIOS or Windows: Find the Failure Point', indexable: true },
   { path: '/windows-11-usb-device-not-recognized', kind: 'article', title: 'USB Device Not Recognized in Windows: A Diagnostic Guide', indexable: true },
