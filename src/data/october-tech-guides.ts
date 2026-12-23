@@ -361,7 +361,6 @@ export const octoberTechGuides: Article[] = [
         ],
         relatedLinks: [
           { label: "GPU overheating while gaming: what to check", href: "/gpu-overheating-gaming-pc-causes-fix", description: "Investigate sustained heat, airflow and thermal behavior when battery drain coincides with a hot gaming workload." },
-          { label: "PC power supply problems: symptoms and diagnosis", href: "/pc-power-supply-problems-symptoms", description: "Use the separate power-delivery guide for desktop adapter and PSU symptoms." }
         ]
       },
       {
