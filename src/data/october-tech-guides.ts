@@ -229,109 +229,227 @@ export const octoberTechGuides: Article[] = [
   {
     id: "laptop-plugged-in-not-charging",
     slug: "laptop-plugged-in-not-charging",
-    title: "Laptop Plugged In but Not Charging: What to Check",
-    seoTitle: "Laptop Plugged In but Not Charging? Fix",
-    dek: "Separate charging limits, an incompatible adapter, USB-C power delivery, battery wear and port problems before deciding a laptop needs a new battery.",
-    metaDescription: "Laptop plugged in but not charging? Check adapter compatibility, charge limits, ports, battery health and safety warnings before replacing parts.",
-    excerpt: "First check whether the laptop reports a charging limit or a charger warning. The adapter, cable and charging port must meet the exact model's power requirements, and a stuck percentage is not automatically a failed battery.",
+    title: "USB-C Laptop Charging Slowly or Losing Charge on AC Power?",
+    seoTitle: "USB-C Laptop Charging Slowly? Fix AC Battery Drain",
+    dek: "Find out why a USB-C laptop charges slowly or loses battery while plugged in. Check USB Power Delivery wattage, cable ratings, docks, Windows diagnostics and charging-port faults.",
+    metaDescription: "USB-C laptop charging slowly or losing battery on AC? Check USB-PD wattage, 60W cable limits, docks, GaN power sharing, Windows diagnostics and port faults.",
+    excerpt: "A laptop can show that it is plugged in while receiving less power than the system is using. Isolate the charger, cable, USB-C port, dock and workload before replacing the battery.",
     category: "Hardware",
     subcategory: "Laptop power and battery",
     authorId: "imranNatiq",
     publishedAt: "2026-10-21",
-    updatedAt: "2026-10-21",
-    readingTime: 10,
-    tags: ["Laptop", "Battery", "Not Charging", "USB-C", "Power Adapter", "Battery Health", "Hardware Troubleshooting"],
-    appliesTo: ["Windows laptops; exact charging behavior depends on device model"],
+    updatedAt: "2026-12-23",
+    readingTime: 12,
+    tags: ["USB-C Laptop Charging", "USB Power Delivery", "USB-PD 3.1 EPR", "60W USB-C Cable", "5A E-Marker Cable", "100W USB-C Charger", "Laptop Battery Draining on AC", "Windows 11 Slow Charger", "USB-C Dock", "GaN Charger", "Laptop Battery Health"],
+    appliesTo: ["Windows 11; some checks also apply to Windows 10", "USB-C charging capability and power limits depend on the exact laptop model"],
     relatedArticles: ["laptop-wont-turn-on", "nvme-laptop-upgrade"],
     contentRole: "cluster",
     pillarPath: "/hardware",
     searchIntent: "informational",
-    testing: "Charging behavior differs between laptop models. A charge cap can be an intentional battery-care feature, while adapter warnings, heat, a damaged port or a swollen battery require a different response. Confirm the exact model and its manufacturer guidance before interpreting a battery percentage or replacing hardware.",
+    testing: "This is a source-led diagnostic workflow, not a claim that every laptop exposes the same firmware menu or sensor. BIOS adapter reporting, HWiNFO battery-rate fields, UCSI device names and reset procedures vary by model, embedded controller and Windows build. No universal dock power-loss figure or model-independent charging threshold is assumed. Confirm the exact laptop, charger, cable and dock specifications before buying parts.",
     content: [
       {
-        heading: "Identify the exact charging symptom",
+        heading: "Start here: separate a charge limit from a power shortage",
         paragraphs: [
-          "A laptop can be plugged in without increasing its battery percentage for several different reasons. Some devices intentionally pause charging at a selected threshold to reduce time spent at full charge. Others are receiving too little power, cannot identify the adapter, have a damaged charging path or have a battery that needs service.",
-          "Safety comes first. If the battery case or trackpad is lifting, the chassis is bulging, the device smells unusual, or the battery becomes abnormally hot, stop using and charging the laptop. Do not press a swollen case closed, puncture the battery or attempt a DIY cell replacement. Arrange qualified service and follow the manufacturer's damaged-battery instructions."
+          "When a USB-C laptop charges slowly or loses battery while plugged in, the battery is not automatically the failed part. The laptop may be receiving less power than the CPU, GPU, display and peripherals are using. Common causes include a cable limited to 3A, a charger that has reallocated power to another port, a dock whose host output is lower than its input rating, an unsupported USB-C charging port, or a USB Power Delivery negotiation that never reaches the laptop's required profile.",
+          "A laptop may also pause charging at a configured percentage or briefly draw from the battery during a heavy workload. Those behaviors are different from a failed battery or port. Start with the pattern below, then measure the power path before ordering a charger or replacement battery."
         ],
         table: {
-          caption: "Charging symptoms and the next safe check",
-          headers: ["What you see", "Possible explanation", "Next step"],
+          caption: "USB-C charging symptoms: likely bottleneck and first verification",
+          headers: ["Symptom", "Likely explanation", "First verification"],
           rows: [
-            ["Stopped at a repeatable percentage such as 80%", "Battery-care or charge-limit setting", "Check the laptop manufacturer's power utility and BIOS/UEFI documentation."],
-            ["Charging slowly or losing charge while plugged in", "Adapter or cable power may be insufficient", "Use the approved adapter and cable, and bypass a dock for testing."],
-            ["Adapter not recognized or warning at startup", "Adapter ID, power rating, cable or port issue", "Record the exact warning and compare the charger to the exact model specification."],
-            ["Charging changes when the plug moves", "Loose or damaged connector, cable or port", "Stop stressing the connector and arrange inspection if the fit is unstable."],
-            ["Swelling, leakage or unusual heat", "Potential battery safety issue", "Stop use and charging; do not continue the tests below."]
+            ["Windows displays a Slow charger or weak-charger warning", "The negotiated source, cable or port is not providing the power level the laptop expects.", "Connect the approved charger directly to a charging-capable port with a correctly rated cable; remove the dock."],
+            ["Battery percentage rises very slowly while the laptop is idle", "The charger, cable or port may be supplying less power than the laptop's normal charging requirement.", "Check the exact model's adapter specification and the wattage or adapter status reported in BIOS/UEFI, when available."],
+            ["Battery drains during gaming, rendering or compiling while connected", "Peak system demand may exceed the USB-C input; the laptop may supplement power from its battery.", "Repeat the workload with the approved full-wattage adapter and compare battery-rate readings."],
+            ["Charging works directly but slows through a dock or monitor", "The dock's USB-C host output may be lower than its power-input rating after the dock and peripherals use part of the budget.", "Check the dock's stated host charging output, not just the wattage printed beside its power input."],
+            ["Charging slows when a phone is connected to a second GaN charger port", "The adapter may redistribute its total output across ports and renegotiate the laptop's allocation.", "Disconnect every other device from the brick and repeat the same test."],
+            ["Charging stops at 60%, 80% or another repeatable level", "A battery-care threshold or thermal protection feature may be active.", "Review the model's battery-care utility and BIOS settings before treating the symptom as a fault."],
+            ["Charging cuts in and out when the plug moves", "A worn cable, loose receptacle or damaged port solder joint may interrupt the connection.", "Stop flexing the connector. Cross-test only if the port is physically stable; arrange inspection if it is loose or damaged."],
+            ["An inline meter shows 5V or 9V", "The connection may be at an initial or lower power state, or the meter may not show the negotiated mode correctly.", "Check the meter's USB-PD capability and observe a stable connection under load; one voltage reading is not a diagnosis."]
           ]
+        },
+        relatedLinks: [
+          { label: "Windows troubleshooting: complete diagnostic guide", href: "/windows-troubleshooting-complete-guide", description: "Use the wider symptom-first process when the cause may involve Windows, firmware or hardware." },
+          { label: "Laptop battery health and warning signs", href: "/laptop-battery-warning-signs", description: "Recognize battery wear, abnormal heat and swelling before continuing." }
+        ]
+      },
+      {
+        heading: "Understand USB-PD wattage, PDOs and cable limits",
+        paragraphs: [
+          "USB Power Delivery (USB-PD) is a negotiated power system. The charger advertises supported power profiles, called Power Data Objects (PDOs), and the laptop requests a compatible profile. The cable, connector, charger, dock and laptop must all support the requested voltage and current. A 100W label on the wall charger does not guarantee that 100W reaches the laptop.",
+          "The multiplication is simple: watts equal volts multiplied by amps. At 20V, a 3A cable path is limited to 60W; a 5A path can reach 100W when the charger and laptop support that profile. USB-PD 3.1 Extended Power Range (EPR) adds higher fixed voltages, including 28V for 140W and 48V for 240W. EPR operation requires compatible source, sink and cable hardware; a laptop that supports only standard-power-range USB-PD cannot use an EPR rating simply because the charger has it.",
+          "For detachable USB-C-to-USB-C cables, currents above 3A require an electronically marked cable (E-Marker) so the source can identify the cable's current capability. A 3A cable at 20V cannot deliver 100W. When buying a replacement, check the cable's stated wattage and certification marks rather than relying on connector shape, thickness or a product title."
+        ],
+        table: {
+          caption: "Common USB-PD power examples (the laptop must support the same profile)",
+          headers: ["Voltage and current", "Maximum power", "What it represents"],
+          rows: [
+            ["20V × 3A", "60W", "Common 3A USB-C cable ceiling at 20V."],
+            ["20V × 5A", "100W", "USB-PD standard-power-range maximum; requires a cable rated for 5A."],
+            ["28V × 5A", "140W", "USB-PD 3.1 EPR fixed-voltage level."],
+            ["36V × 5A", "180W", "Higher USB-PD 3.1 EPR power level."],
+            ["48V × 5A", "240W", "USB-PD 3.1 EPR maximum power level."]
+          ]
+        },
+        image: {
+          src: "/images/usb-c-pd-wattage-guide.svg",
+          alt: "USB Power Delivery diagram comparing a 3A cable limited to 60 watts at 20 volts, a 5A E-Marker cable capable of 100 watts, and USB-PD 3.1 EPR power levels.",
+          caption: "Illustrative USB-PD power paths. The negotiated result is always limited by the lowest-rated compatible part in the complete charger-to-laptop chain."
         }
       },
       {
-        heading: "Verify the adapter, cable and charging port",
+        heading: "Measure the charging behavior before replacing parts",
         paragraphs: [
-          "Start with the laptop manufacturer's supplied or explicitly compatible charger. Check the laptop's exact model number and compare the adapter's supported output with the OEM specification; do not assume that a connector fitting physically means the adapter is compatible. A charger can power a laptop lightly but still be too weak for charging under load.",
-          "For USB-C charging, verify that the port on the laptop supports charging and that the charger and cable meet the device's required USB Power Delivery profile and power level. Not every USB-C port supports charging input, and not every USB-C cable can provide every supported power level. Test without an external hub or dock so it is not an extra variable.",
-          "Inspect the port and cable externally for obvious damage. Do not insert metal tools, liquids or improvised objects into the connector. If the plug is loose, sparks, smells burnt or must be held at an angle, stop moving it around and have the charging port inspected."
+          "Use a repeatable comparison instead of judging charging by the battery icon alone. Record the exact laptop model, charger model and wattage, cable rating, USB-C port used, dock or monitor model, battery percentage, Windows power mode and workload. Change one item at a time so the result can be interpreted.",
+          "Check BIOS or UEFI first if the manufacturer exposes an AC adapter or USB-C power status field. On supported Dell, HP and Lenovo systems, firmware diagnostics may show a recognized adapter wattage, adapter type or an Unknown status. The menu and available fields differ by model. If a 100W-capable setup is reported as Unknown or at a lower rating, bypass the dock and cross-check the approved adapter and cable before assuming Windows is responsible.",
+          "In HWiNFO64, open Sensors and look under the Battery section for a Charge Rate or Discharge Rate reading if the laptop's embedded controller exposes one. Record the reading at idle and during the same repeatable workload. Some systems expose separate charge and discharge values, some use different sign conventions, and some expose no useful rate at all. This is a battery-side measurement, not a direct measurement of USB-C input wattage.",
+          "A USB-C inline power meter can show voltage, current and sometimes the negotiated USB-PD profile. Use a meter rated for the voltage, current and EPR level in the test path. Calculate watts as volts multiplied by amps, and wait for the connection to stabilize. A 5V or 9V display alone does not prove a failed CC1/CC2 line or PD controller: the device may be at an initial state, may request less power at that moment, or the meter may not decode the full negotiation.",
+          "Windows 11 can show a Slow charger notification when the connected source is not providing the power the system expects. Treat the message as a useful clue, not a complete fault code: the charger, cable, dock, host port or model-specific power policy can all contribute."
         ],
         steps: [
-          "Confirm the exact laptop model and its approved charger specification.",
-          "Connect directly to a suitable wall outlet and bypass any dock or hub.",
-          "Use a known-good compatible cable and adapter if available.",
-          "Check that the connector is in a port documented for charging.",
-          "Record any BIOS or Windows adapter warning before trying other changes."
-        ]
-      },
-      {
-        heading: "Check for a charge limit or battery-care mode",
-        paragraphs: [
-          "Some laptop manufacturers include a conservation mode, battery-health mode or charge threshold that intentionally stops charging before 100 percent. This can be expected behavior, especially when the laptop is usually connected to power. Check the official support application and model manual before treating a fixed percentage as a fault.",
-          "If you change a charge limit, note its original value and allow the device to behave long enough to observe whether the setting explains the symptom. If the laptop says an adapter is not recognized, a charging threshold is less likely to explain that warning; diagnose the adapter path first.",
-          "A BIOS/UEFI or manufacturer battery report can add evidence, but menus and tests vary by model. Use the specific OEM documentation rather than guessing a universal menu name."
-        ]
-      },
-      {
-        heading: "Review battery status in Windows",
-        paragraphs: [
-          "In Windows, compare the battery icon and Settings battery information with the status displayed by the laptop manufacturer's utility or firmware diagnostics. A short observation after the laptop is idle can help distinguish a stable charge cap from a battery percentage that continues to fall while plugged in.",
-          "Windows can generate a battery report on supported systems. Open Terminal or Command Prompt and run powercfg /batteryreport, then open the report saved at the path shown in the output. Review design capacity, full-charge capacity and usage history as trends, not as a definitive verdict on the charging port. A report does not test every adapter, battery controller or USB-C power-delivery fault.",
-          "If the reported capacity has fallen substantially over time, the device may have a worn battery, but the number should be interpreted alongside the manufacturer diagnostic, age, workload and actual runtime. Avoid third-party utilities that ask you to install unknown drivers or firmware."
+          "Record the laptop's exact model and its manufacturer-recommended adapter wattage and charging port.",
+          "Connect the approved charger directly to the laptop, with no dock, monitor or hub in between.",
+          "Use a cable rated for the charger and laptop's required current; confirm 5A E-Marker capability when the required profile exceeds 3A.",
+          "Check BIOS/UEFI adapter status if the model reports it, then record the battery level and any Windows charging notification.",
+          "Compare HWiNFO battery Charge Rate or Discharge Rate at idle and during one repeatable workload, where the sensor is available.",
+          "Use a suitably rated USB-C meter only when you need to inspect the negotiated voltage and current; do not treat one transient reading as proof of a fault.",
+          "Run powercfg /batteryreport to inspect capacity and usage history, remembering that it does not measure charger wattage or test the USB-C port."
         ],
         codeBlocks: ["powercfg /batteryreport"],
         relatedLinks: [
-          { label: "Laptop battery health and warning signs", href: "/laptop-battery-warning-signs", description: "Understand battery wear, safety symptoms and when a battery needs service." },
-          { label: "Can you upgrade a gaming laptop?", href: "/gaming-laptop-upgradeable-ram-ssd", description: "Learn why exact-model service documentation matters before opening a laptop." }
+          { label: "Windows Battery Health Analyzer", href: "/tools/windows-battery-health-analyzer", description: "Open a saved battery report locally and compare its design and full-charge capacity figures." },
+          { label: "Laptop battery health and warning signs", href: "/laptop-battery-warning-signs", description: "Interpret battery wear and identify safety symptoms that need service." }
         ]
       },
       {
-        heading: "When a hardware inspection is the right next step",
+        heading: "1. A 3A USB-C cable can cap a 100W charger at 60W",
         paragraphs: [
-          "Arrange a professional check when the adapter is confirmed compatible but is not recognized, the charging port is physically loose, charging cuts in and out with no clear cable fault, the battery-health utility reports a failure or the battery has abnormal heat or swelling. A technician can separate the adapter, port, charging circuitry and battery instead of replacing parts based on the percentage alone.",
-          "Do not attempt a firmware update while power is unstable. If the manufacturer's troubleshooting procedure calls for a BIOS/UEFI update, first confirm stable power, read the exact model-specific instructions and preserve recovery information. If the laptop contains important unbacked-up files, back them up while the device is stable before further service."
+          "A charger can advertise 100W while a 3A USB-C cable limits the connection to 60W at 20V. The laptop then receives the lower supported profile even though the adapter label looks powerful enough. This is one reason a new charger sometimes makes no difference: the original cable is still the limiting part.",
+          "Use a USB-C-to-USB-C cable whose documented power rating meets or exceeds the laptop's requirement. For a 100W standard-range connection, the cable must support 5A and contain the required E-Marker. For 140W or higher, verify that the cable, charger and laptop all support the necessary USB-PD 3.1 EPR capabilities. USB-IF cable logos and certification information are more reliable than an unverified marketplace title.",
+          "Do not confuse data speed with charging capability. A cable advertised as USB 3.2, USB4 or 40Gbps is not automatically rated for the required power. Check both the data rating and the power rating."
+        ]
+      },
+      {
+        heading: "2. A dock or monitor may deliver less power to the laptop than it receives",
+        paragraphs: [
+          "A dock's power-input rating and its laptop-charging output are different specifications. Part of the incoming budget may operate the dock itself and attached functions such as displays, Ethernet, storage and USB devices. A dock supplied by a 100W adapter might therefore advertise a lower maximum host-charging output. The exact difference depends on the dock design and manufacturer specification; there is no universal 15W or 20W deduction.",
+          "Read the dock's host-output specification, not only the wattage of its included power brick or the phrase Power Delivery passthrough. Check whether its maximum output changes when multiple displays or bus-powered devices are attached. USB-C monitors also vary: two monitors with the same connector can provide different laptop-charging wattages.",
+          "Disconnect the dock and connect the same approved charger and cable directly to the laptop. If charging improves, reconnect the dock with peripherals removed, then add one device at a time. This separates a dock power-budget issue from an adapter or laptop-port fault."
+        ],
+        bullets: [
+          "Compare the dock's power-input rating with its stated host-charging output.",
+          "Check the monitor or dock manual for the maximum USB-C power delivered to the host.",
+          "Repeat the test with the dock bypassed and the same charger/cable.",
+          "Do not infer a 100W laptop output from a 100W dock power input."
+        ]
+      },
+      {
+        heading: "3. A multi-port GaN charger can redistribute power",
+        paragraphs: [
+          "Multi-port GaN chargers share a fixed total power budget. When a phone, tablet or second laptop is connected, the charger may move from a single-port allocation to a split such as 65W plus 30W. Those figures are examples only: the actual allocation depends on the exact charger model, ports used and its power-sharing table.",
+          "Adding or removing another device can cause the charger to interrupt and renegotiate its USB-PD output. The laptop may briefly stop charging, then resume at a lower rate. If the battery starts draining only after a second device is connected to the charger, unplug every secondary device and repeat the same workload.",
+          "Check the charger's printed port table or official manual. A 100W total charger is not necessarily able to provide 100W from every port simultaneously, and the first port may not retain its maximum allocation when other ports are active."
+        ]
+      },
+      {
+        heading: "4. Heavy workloads or OEM power requirements can exceed USB-C input",
+        paragraphs: [
+          "A laptop may charge normally while browsing but lose battery during gaming, rendering, compiling or other sustained work. The processor, graphics processor, display and peripherals can draw more power than the connected USB-C source provides. Some systems use Hybrid Power or a battery-boost design in which the adapter supplies most of the load while the battery covers short or sustained peaks.",
+          "USB-PD standard power range tops out at 100W. USB-PD 3.1 EPR can provide higher standard profiles, including 140W, 180W and 240W, but both the laptop and charger must explicitly support the required level. Some performance laptops also rely on a manufacturer-specific adapter-identification or high-wattage charging method. A generic 100W PD charger may be safe and useful for light work while still being insufficient for the laptop's full performance profile.",
+          "Check the exact model's manual for required adapter wattage and whether USB-C is a full-power input or a secondary charging option. Do not assume that every USB-C or Thunderbolt port accepts charging input, or that every gaming laptop can run at maximum CPU/GPU power from a 100W PD adapter. Use the bundled barrel or OEM USB-C adapter when the manufacturer specifies it for full load.",
+          "Heat can add another limit. Battery temperature, system temperature and firmware policy may reduce charging current or pause charging to protect the pack. Compare the same workload after the laptop cools and make sure air intakes are clear. If performance drops or fans run abnormally, use the existing [GPU overheating diagnostic guide](/gpu-overheating-gaming-pc-causes-fix) as a separate thermal investigation; a temperature reading alone does not prove the charging system is faulty."
         ],
         relatedLinks: [
-          { label: "Complete Windows troubleshooting guide", href: "/windows-troubleshooting-complete-guide", description: "Use the general diagnostic approach for software-related power symptoms." },
-          { label: "Laptop won't turn on", href: "/laptop-wont-turn-on", description: "Follow a different path if the laptop no longer powers on at all." }
+          { label: "GPU overheating while gaming: what to check", href: "/gpu-overheating-gaming-pc-causes-fix", description: "Investigate sustained heat, airflow and thermal behavior when battery drain coincides with a hot gaming workload." },
+          { label: "PC power supply problems: symptoms and diagnosis", href: "/pc-power-supply-problems-symptoms", description: "Use the separate power-delivery guide for desktop adapter and PSU symptoms." }
+        ]
+      },
+      {
+        heading: "5. USB-PD, the Embedded Controller or UCSI firmware may be stuck",
+        paragraphs: [
+          "USB-C power negotiation involves more than the connector's physical fit. The charger and laptop communicate over the Configuration Channel (CC) connection, identify cable capability where required, and agree on a supported power profile. Firmware and the laptop's Embedded Controller (EC) participate in power policy on many systems. If the controller or its Windows interface stops reporting connector status correctly, the port can behave intermittently or Windows can show a charging notification.",
+          "On supported Windows systems, the USB Connector Manager and UCSI stack provide the operating-system interface to USB Type-C connector and power information. In Device Manager, look for a UCM-UCSI ACPI Device or USB Connector Manager entry; its exact category and display name vary by manufacturer and Windows version. A warning icon or Code 43 is a reason to record the device status and check the laptop maker's chipset, USB-C and BIOS/EC updates. It is not, on its own, proof that the motherboard is damaged.",
+          "A model-specific Embedded Controller reset or power reset may clear a temporary controller state. The sequence is not universal: some laptops require a particular shutdown and power-disconnection sequence, some have a reset pinhole, and some require a documented key or BIOS procedure. Follow the manufacturer's instructions for the exact model. Do not apply a generic 30- or 60-second button hold if the manual specifies another method, and do not update BIOS while power is unstable.",
+          "After a reset, retest the approved adapter directly. If the device still reports an unknown adapter, fails to negotiate the expected profile or repeatedly disconnects, continue with physical inspection rather than repeatedly reinstalling drivers."
+        ],
+        relatedLinks: [
+          { label: "Windows says connected but has no internet", href: "/windows-11-wifi-connected-no-internet", description: "Use this only when the broader issue also involves a Windows networking symptom; it is not a USB-C charging repair." },
+          { label: "Windows USB device troubleshooting", href: "/windows-11-usb-device-not-recognized", description: "Check the separate USB device path when the port also fails to enumerate data devices." }
+        ]
+      },
+      {
+        heading: "6. A USB-C receptacle, CC path or motherboard power controller may be damaged",
+        paragraphs: [
+          "Physical warning signs include a connector that rocks in the socket, charging that changes when the cable is touched, a visibly damaged or displaced internal tongue, darkened or corroded contacts, heat discoloration, a burnt smell, or repeated disconnects with several known-good compatible chargers. Stop using a port that is loose, hot, scorched or mechanically damaged. Do not scrape contacts, insert metal tools or force the plug into a damaged receptacle.",
+          "A technician may need to inspect the USB-C receptacle, its solder joints, the CC1/CC2 communication path, protection components, charging circuitry and the USB-PD controller IC. The fault can be on the port board or the motherboard, depending on the laptop design. Replacing the battery or buying another charger will not repair a damaged connector or board-level power path.",
+          "A USB-C power meter can help narrow the fault, but it cannot certify port health. If an approved charger and correctly rated cable fail on every charging-capable port, or the connection drops when the port is moved, stop repeated testing and arrange a model-specific hardware inspection."
+        ]
+      },
+      {
+        heading: "Recognize charge thresholds and battery-protection behavior",
+        paragraphs: [
+          "A battery that repeatedly stops at 60%, 80% or 85% may be following an OEM charge limit rather than failing. Lenovo Vantage can expose Conservation Mode or battery charge thresholds; MyASUS includes Battery Care or Battery Health Charging modes on supported systems; and Dell Power Manager or BIOS battery settings may provide charge modes on supported models. The exact names, percentages and availability vary by laptop.",
+          "HP uses more than one battery-protection feature. HP Battery Health Manager can offer charge-management modes on supported business systems, while Adaptive Battery Optimizer monitors battery temperature, charging status and usage patterns and can activate protective measures. Do not describe Adaptive Battery Optimizer as a universal fixed 80% charge cap; check the exact HP model's BIOS and diagnostics.",
+          "If the laptop stops at a repeatable percentage, inspect the OEM utility and firmware setting before changing it. Some systems intentionally wait until the battery falls below a small hysteresis band before charging again. Also remember that high battery temperature can trigger protective charging behavior. A single unchanged percentage is not enough evidence to replace the battery."
+        ],
+        relatedLinks: [
+          { label: "Laptop battery health and warning signs", href: "/laptop-battery-warning-signs", description: "Separate normal charge limits from wear, swelling and other battery-health concerns." }
+        ]
+      },
+      {
+        heading: "Use a safe diagnostic order and know when to stop",
+        paragraphs: [
+          "The most useful test changes one variable at a time. Start with the laptop's official adapter requirement, test directly without the dock, verify the cable rating and check the firmware's adapter status where available. Then compare idle and loaded battery-rate readings. Only after the external power path is known-good should you investigate Windows UCSI status, an EC reset or a possible hardware fault.",
+          "Stop immediately if the battery is swollen, leaking, unusually hot, physically damaged or producing an unusual chemical or burnt smell. Do not press the case closed, puncture the battery or continue charging to gather more readings. Arrange qualified service and follow the manufacturer's battery-safety instructions."
+        ],
+        steps: [
+          "Identify the exact laptop model and its supported charging ports and adapter wattage.",
+          "Check whether the symptom is a fixed charge cap, slow charging at idle, drain under load, or intermittent connection.",
+          "Bypass the dock and connect the approved adapter directly to the laptop.",
+          "Verify that the cable supports the required USB-PD current and E-Marker capability.",
+          "Check BIOS/UEFI adapter recognition and Windows charging notifications where supported.",
+          "Compare battery Charge Rate or Discharge Rate at idle and under one repeatable workload if the laptop exposes that data.",
+          "Review OEM battery-care settings and follow the exact model's EC/UCSI troubleshooting procedure if needed.",
+          "Arrange hardware inspection for a loose, scorched, corroded or intermittent charging port, or any battery safety warning."
+        ],
+        relatedLinks: [
+          { label: "Windows troubleshooting: complete diagnostic guide", href: "/windows-troubleshooting-complete-guide", description: "Follow the wider decision process when the symptoms cross software, firmware and hardware boundaries." },
+          { label: "Windows Battery Health Analyzer", href: "/tools/windows-battery-health-analyzer", description: "Review the report's capacity and usage data without treating it as a USB-C power meter." }
         ]
       }
     ],
     sources: [
-      { label: "Microsoft Support: PC is charging slowly or discharging while plugged in", url: "https://support.microsoft.com/en-us/windows/experience/power-battery/pc-is-charging-slowly-or-discharging-while-it-s-plugged-in" },
-      { label: "Microsoft Support: Fix USB-C problems in Windows", url: "https://support.microsoft.com/en-us/windows/hardware/usb/fix-usb-c-problems-in-windows" }
+      { label: "Microsoft Support: PC is charging slowly or discharging while it is plugged in", url: "https://support.microsoft.com/en-us/windows/experience/power-battery/pc-is-charging-slowly-or-discharging-while-it-is-plugged-in" },
+      { label: "Microsoft Support: Fix USB-C problems in Windows", url: "https://support.microsoft.com/en-us/windows/hardware/usb/fix-usb-c-problems-in-windows" },
+      { label: "Microsoft Learn: Windows USB Type-C troubleshooting notifications", url: "https://learn.microsoft.com/en-us/windows-hardware/drivers/usbcon/usb-type-c-troubleshooting-notifications" },
+      { label: "USB-IF: USB Charger and USB Power Delivery (including USB-PD 3.1 EPR)", url: "https://usb.org/usb-charger-pd" },
+      { label: "USB-IF: USB Type-C cables and connectors", url: "https://www.usb.org/cable_connector" },
+      { label: "Microsoft Learn: USB-C Connector System Software Interface (UCSI) driver", url: "https://learn.microsoft.com/en-us/windows-hardware/drivers/usbcon/ucsi" },
+      { label: "Microsoft Learn: Powercfg command-line options and battery reports", url: "https://learn.microsoft.com/en-us/windows-hardware/design/device-experiences/powercfg-command-line-options" },
+      { label: "Dell Support: Identify AC adapter damage and check adapter status", url: "https://www.dell.com/support/kbdoc/en-au/000125337/identify-ac-adapter-damage-on-dell-systems" },
+      { label: "Lenovo Support: Battery not charging or stopping at 60%", url: "https://support.lenovo.com/us/en/solutions/HT103159" },
+      { label: "ASUS Support: Battery Health Charging and MyASUS charge limits", url: "https://www.asus.com/support/faq/1032726/" },
+      { label: "HP Support: Adaptive Battery Optimizer", url: "https://support.hp.com/emea_middle_east-en/document/ish_9908083-9908127-16" }
     ],
     faq: [
-      { question: "Why does my laptop say plugged in but not charging at 80 percent?", answer: "Some laptops intentionally use a battery-care or charge-limit mode. Check the exact model's OEM power utility and manual before assuming the battery has failed." },
-      { question: "Can a weak USB-C charger power a laptop without charging it?", answer: "Yes. If a charger or cable does not meet the laptop's required power level, the system may charge slowly or continue discharging while plugged in. Verify the laptop, charger and cable specifications." },
-      { question: "Does a Windows battery report tell me whether the charging port is broken?", answer: "No. A battery report can show capacity and usage history, but it does not fully test the adapter, cable, charging port or motherboard charging circuit." },
-      { question: "Can I keep using a laptop with a swollen battery?", answer: "No. Stop using and charging it, do not press the case closed or puncture the battery, and arrange qualified service using the manufacturer's safety guidance." }
+      { question: "Why does my laptop stop charging at 60%, 80% or 85%?", answer: "A manufacturer battery-care setting may be limiting the maximum charge to reduce battery aging. Check Lenovo Vantage, MyASUS, Dell Power Manager or BIOS battery settings where supported. On HP systems, distinguish Battery Health Manager from Adaptive Battery Optimizer, which uses battery conditions and usage patterns rather than acting as one universal fixed percentage cap." },
+      { question: "Can a 65W USB-C charger damage a laptop that came with a 100W or 130W charger?", answer: "A standards-compliant USB-PD charger and compatible cable negotiate a supported power level; a lower-wattage charger does not normally force extra power into the laptop. It may charge slowly, trigger a warning, limit performance or allow the battery to drain under heavy load. Use the exact model's approved adapter for full performance." },
+      { question: "Why does my 100W USB-C charger still trigger the Windows Slow charger warning?", answer: "The cable may be limited to 3A, another device may have reduced a multi-port charger's allocation, a dock may deliver less power to the host, or the laptop may require a model-specific higher-wattage adapter. Test the charger directly with a suitable 5A cable and confirm the laptop's input specification." },
+      { question: "Why does my laptop lose battery while gaming even when plugged in through USB-C?", answer: "The combined CPU, GPU, display and peripheral load can exceed the negotiated USB-C input. Some laptops supplement the adapter with battery power during demanding work. Use the manufacturer-specified full-power adapter and verify whether the model supports the required USB-PD 3.1 EPR level or a proprietary adapter mode." },
+      { question: "Can I charge through any USB-C port on my laptop?", answer: "No. Some USB-C ports support data only or provide power outward but do not accept charging input. Check the exact model's manual for a port marked for power input or USB-PD charging. Thunderbolt or USB4 branding alone does not guarantee that a port accepts laptop charging." },
+      { question: "How can I tell whether the USB-C charging port is broken instead of the charger?", answer: "First test a known-good compatible adapter and correctly rated cable directly, without a dock. If the port is loose, visibly damaged, overheats, disconnects when touched or fails with several known-good chargers, stop stressing it and arrange a hardware inspection. A battery report or one USB-C meter reading cannot prove the port is healthy." }
     ],
     howTo: {
-      name: "Diagnose a laptop that is plugged in but not charging",
+      name: "Diagnose a USB-C laptop that charges slowly or drains on AC power",
       steps: [
-        "Stop immediately if there is swelling, leakage, abnormal heat or physical battery damage.",
-        "Check the exact model's approved adapter, cable and charging-port requirements.",
-        "Test directly from a wall outlet without a dock or hub.",
-        "Check for an intentional charge limit in the OEM utility or firmware.",
-        "Compare Windows battery status with the manufacturer diagnostic and battery report before deciding on service."
+        "Confirm the exact laptop model, its charging-capable USB-C port and required adapter wattage.",
+        "Separate an intentional OEM charge threshold from slow charging or battery drain under load.",
+        "Bypass docks and hubs, then test the approved charger directly.",
+        "Verify the cable's wattage and current rating, including a 5A E-Marker requirement when applicable.",
+        "Check BIOS/UEFI adapter status, Windows charging notifications and available battery-rate sensors.",
+        "Generate a Windows battery report to review capacity and usage history, not adapter input wattage.",
+        "Use the model-specific OEM EC/UCSI reset procedure only when the external power path is known-good.",
+        "Stop testing and seek qualified service if the port is damaged or the battery shows a safety warning."
       ]
     }
   },
